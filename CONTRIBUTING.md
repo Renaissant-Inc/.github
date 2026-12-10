@@ -46,6 +46,20 @@ When the work is ready:
 
 Nobody merges their own work without the other person's review. The only exception is an urgent production fix. In that case, merge it, then ask for a review after the fact in the PR.
 
+### Temporary: self-review while one of us is away (10 Dec 2026 to 21 Dec 2026)
+
+Matt is out until 21 December, and changes still need to go out. Until then, a PR can be merged without his review if all of these are true:
+
+1. **Same steps as always.** There's an issue, one branch for it, a PR that says `Closes #N`, and the tests pass.
+2. **A second read.** Before merging, the PR gets an independent review by Claude (a fresh reviewer that didn't build the change), checked against its issue. The findings go in a comment on the PR. Fix each one or answer it in the PR.
+3. **Tested.** Code changes are tried on DEV; settings changes on UAT, or on Prod with a backup and an undo.
+4. **The author merges** and adds the `self-reviewed` label.
+5. **Review afterwards.** When Matt is back, he goes through every `self-reviewed` PR. Anything he finds becomes a new issue.
+
+Release rules don't change: DEV, then UAT, then Prod, at quiet times, and settings changes stay opt-in.
+
+If Matt's return slips, change the end date here. Delete this section when it ends.
+
 ## 5. Labels
 
 Every repo uses the same labels.
@@ -58,6 +72,7 @@ Every repo uses the same labels.
 | `chore` | Upkeep: settings, dependencies, scripts, clean-up |
 | `urgent` | Affects production now, so drop other work |
 | `blocked` | Waiting on someone outside (RJW, a customer, a vendor) |
+| `self-reviewed` | Merged under the temporary self-review rule (section 4); to be reviewed afterwards |
 
 Each repo also has a label for each part of the code. In renaissant-scheduling those are `portal`, `calendar` and `shared`.
 
