@@ -44,21 +44,20 @@ When the work is ready:
 4. The reviewer reads it, asks questions in the PR, and approves it.
 5. **The author merges** once it's approved. Delete the branch afterwards (GitHub offers a button).
 
-Nobody merges their own work without the other person's review. The only exception is an urgent production fix. In that case, merge it, then ask for a review after the fact in the PR.
+Nobody merges their own work without a review: the other person's, or the self-review below. The only exception is an urgent production fix. In that case, merge it, then ask for a review after the fact in the PR.
 
-### Temporary: self-review while one of us is away (10 Dec 2026 to 21 Dec 2026)
+### Self-review (our standing rule)
 
-Matt is out until 21 December, and changes still need to go out. Until then, a PR can be merged without his review if all of these are true:
+We don't do independent reviews yet, and work still needs to go out. Until we decide otherwise, a PR can be merged without the other person's review if all of these are true:
 
 1. **Same steps as always.** There's an issue, one branch for it, a PR that says `Closes #N`, and the tests pass.
 2. **A second read.** Before merging, the PR gets an independent review by Claude (a fresh reviewer that didn't build the change), checked against its issue. The findings go in a comment on the PR. Fix each one or answer it in the PR.
 3. **Tested.** Code changes are tried on DEV; settings changes on UAT, or on Prod with a backup and an undo.
 4. **The author merges** and adds the `self-reviewed` label.
-5. **Review afterwards.** When Matt is back, he goes through every `self-reviewed` PR. Anything he finds becomes a new issue.
 
 Release rules don't change: DEV, then UAT, then Prod, at quiet times, and settings changes stay opt-in.
 
-If Matt's return slips, change the end date here. Delete this section when it ends.
+This rule has no end date. When we start independent reviews, change this section in a PR, and decide then whether to go back over earlier `self-reviewed` PRs. Anything found becomes a new issue.
 
 ## 5. Labels
 
@@ -72,7 +71,7 @@ Every repo uses the same labels.
 | `chore` | Upkeep: settings, dependencies, scripts, clean-up |
 | `urgent` | Affects production now, so drop other work |
 | `blocked` | Waiting on someone outside (RJW, a customer, a vendor) |
-| `self-reviewed` | Merged under the temporary self-review rule (section 4); to be reviewed afterwards |
+| `self-reviewed` | Merged under the self-review rule (section 4) |
 
 Each repo also has a label for each part of the code. In renaissant-scheduling those are `portal`, `calendar` and `shared`.
 
